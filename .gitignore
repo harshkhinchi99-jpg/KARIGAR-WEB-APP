@@ -1,0 +1,13 @@
+# Dependencies -- these are huge and get reinstalled via package.json, never push them
+node_modules/
+
+# Environment files -- contain secrets (API keys), never push these
+.env
+
+# Build output
+dist/
+build/
+
+# OS/editor junk files
+.DS_Store
+*.log

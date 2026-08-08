@@ -117,6 +117,37 @@ app.post("/api/bookings", async (req, res) => {
   });
 });
 
+// ---- POST a chat message to a karigar ----
+// This is a simple "fire and store" endpoint for now (no real-time push yet).
+// Later this can be upgraded to WebSockets/Supabase Realtime without changing
+// how the frontend calls it -- only this function's internals would change.
+app.post("/api/messages", async (req, res) => {
+  const { karigar_id, sender, text } = req.body;
+
+  if (!karigar_id || !text) {
+    return res.status(400).json({ error: "karigar_id and text are required" });
+  }
+
+  if (isDatabaseConnected()) {
+    const { data, error } = await supabase
+      .from("messages")
+      .insert([{ karigar_id, sender, text }])
+      .select();
+
+    if (error) return res.status(500).json({ error: error.message });
+    return res.status(201).json(data[0]);
+  }
+
+  // Dummy mode: just echo the message back with a timestamp
+  res.status(201).json({
+    id: Date.now(),
+    karigar_id,
+    sender,
+    text,
+    created_at: new Date().toISOString(),
+  });
+});
+
 // ---- Start the server ----
 app.listen(PORT, () => {
   console.log(`Karigar backend running on http://localhost:${PORT}`);

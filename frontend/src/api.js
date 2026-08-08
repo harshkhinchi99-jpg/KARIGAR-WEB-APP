@@ -38,3 +38,10 @@ export const createBooking = (bookingData) =>
     method: "POST",
     body: JSON.stringify(bookingData),
   });
+
+// ---- Chat messages ----
+export const sendMessage = (karigarId, text) =>
+  request("/messages", {
+    method: "POST",
+    body: JSON.stringify({ karigar_id: karigarId, sender: "customer", text }),
+  });

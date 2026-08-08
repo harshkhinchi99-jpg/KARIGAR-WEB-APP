@@ -42,6 +42,8 @@ export const dummyKarigars = [
     distance_km: 1.2,
     photo_url: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400",
     top_rated: true,
+    // Dummy phone number -- replace with real verified numbers once karigars sign up
+    phone: "+91 98765 43210",
   },
   {
     id: 2,
@@ -55,6 +57,7 @@ export const dummyKarigars = [
     distance_km: 2.1,
     photo_url: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400",
     top_rated: false,
+    phone: "+91 98765 43211",
   },
   {
     id: 3,
@@ -68,6 +71,7 @@ export const dummyKarigars = [
     distance_km: 1.8,
     photo_url: "https://images.unsplash.com/photo-1622150162481-a8b30bef9d90?w=400",
     top_rated: true,
+    phone: "+91 98765 43212",
   },
 ];
 
